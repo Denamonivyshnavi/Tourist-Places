@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INDIAN TEMPLES</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      padding: 20px;
+      margin: 0;
+      font-size: 28px;
+      border-bottom: 1px solid #444;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      justify-items: center;
+      gap: 25px;
+      padding: 40px 20px;
+    }
+    .place-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      width: 100%;
+      max-width: 320px;
+    }
+    .place-container:hover {
+      transform: scale(1.05);
+    }
+    .place {
+      background-color: #111;
+      border: 2px solid #d4af37;
+      border-radius: 10px;
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      box-shadow: 0 0 12px rgba(212,175,55,0.3);
+    }
+    .place img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .desc {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #f5c518;
+      font-size: 18px;
+    }
+    .video-section {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+    }
+    iframe {
+      width: 80%;
+      height: 70%;
+      border: 4px solid #d4af37;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(212,175,55,0.6);
+    }
+    .back-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #d4af37;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .back-btn:hover {
+      background-color: #f5c518;
+    }
+
+    /* Responsive for smaller screens */
+    @media (max-width: 700px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>World Tourist Places Collection</h1>
+
+  <!-- Gallery Section -->
+  <div class="gallery" id="gallery">
+    <div class="place-container" onclick="playVideo('Scxs7L0vhZ4')">
+      <div class="place"><img src="image1.jpg" alt="Akshardham Temple"></div>
+      <div class="desc">Akshardham Temple,Delhi</div>
+    </div>
+
+    <div class="place-container" onclick="playVideo('ysz5S6PUM-U')">
+      <div class="place"><img src="image2.jpg" alt="Lotus Temple"></div>
+      <div class="desc">Lotus Temple, Delhi</div>
+    </div>
+
+    <div class="place-container" onclick="playVideo('aqz-KE-bpKQ')">
+      <div class="place"><img src="images4.jpg" alt="Swaminarayan temple"></div>
+      <div class="desc">Swaminarayan temple,Gujarat</div>
+    </div>
+
+    <div class="place-container" onclick="playVideo('VYOjWnS4cMY')">
+      <div class="place"><img src="images5.jpg" alt="Virupaksha Temple,Hampi"></div>
+      <div class="desc">Virupaksha Temple,Hampi</div>
+    </div>
+
+    <div class="place-container" onclick="playVideo('3JZ_D3ELwOQ')">
+      <div class="place"><img src="3.jpg" alt="Meenakshi Amman Temple"></div>
+      <div class="desc">Meenakshi Amman Temple,Madurai</div>
+    </div>
+  </div>
+
+  <!-- Video Section -->
+  <div class="video-section" id="videoSection">
+    <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
+    <button class="back-btn" onclick="goBack()">⬅ Back to Gallery</button>
+  </div>
+
+  <script>
+    function playVideo(vid) {
+      document.getElementById('gallery').style.display = 'none';
+      document.getElementById('videoSection').style.display = 'flex';
+      document.getElementById('videoFrame').src = "https://youtu.be/DwsYVv36Vo0" + vid + "?autoplay=1";
+    }
+
+    function goBack() {
+      document.getElementById('videoFrame').src = "";
+      document.getElementById('videoSection').style.display = 'none';
+      document.getElementById('gallery').style.display = 'grid';
+    }
+  </script>
+</body>
+</html>
